@@ -9,7 +9,7 @@
 window.OBYRA_PRECIOS = {
 
   /* Fecha que se muestra al pie de la sección de precios. */
-  actualizado: '20/09/2026',
+  actualizado: '22/10/2026',
 
   /* Leyenda impositiva. Brenda es Responsable Monotributo, así que
      NO corresponde "IVA incluido". */
@@ -22,18 +22,25 @@ window.OBYRA_PRECIOS = {
       etiqueta: 'OBYRA Pedidos',
       nombre: 'Tienda online y panel de pedidos',
       modalidad: 'Comisión sobre ventas',
-      /* Escalones del modelo vigente (decidido el 20/09/2026). El porcentaje
-         del tramo se aplica a TODO lo vendido, no por tramos acumulados: asi
-         la factura coincide con la tabla y se explica en una frase. */
+      /* Escalones del modelo vigente (revisados y cerrados el 22/10/2026).
+         El porcentaje del tramo se aplica a TODO lo vendido, no por tramos
+         acumulados: asi la factura coincide con la tabla y se explica en una
+         frase.
+
+         Tienen que decir lo MISMO que la tabla `escalones_comision` de la
+         base, que es la que cobra: esta pagina es lo que el comercio lee
+         antes de firmar, y el contrato ({{tabla_comision}}) se escribe solo
+         desde esa tabla. */
       monto: '3,90%',
       periodo: 'de lo que vendas por mes',
-      detalle: 'Baja a 3,50%, 3% y 2,80% a medida que vendés más. Sin abono mensual fijo.',
+      detalle: 'Baja a 3,50%, 3%, 2,80% y 1% a medida que vendés más. Sin abono mensual fijo.',
       destacado: true,
       filas: [
         ['Hasta $2.000.000 por mes', '3,90%'],
         ['De $2 a $5 millones', '3,50%'],
         ['De $5 a $10 millones', '3,00%'],
-        ['Más de $10 millones', '2,80%'],
+        ['De $10 a $100 millones', '2,80%'],
+        ['Más de $100 millones', '1%'],
         ['Puesta en marcha', '$50.000 por única vez'],
         ['Si te la armamos nosotros', 'Se cotiza aparte según tu carta'],
         ['Usuarios incluidos', 'Sin límite dentro del local'],
