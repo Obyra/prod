@@ -9,7 +9,7 @@
 window.OBYRA_PRECIOS = {
 
   /* Fecha que se muestra al pie de la sección de precios. */
-  actualizado: '22/10/2026',
+  actualizado: '19/11/2026',
 
   /* Leyenda impositiva. Brenda es Responsable Monotributo, así que
      NO corresponde "IVA incluido". */
@@ -21,28 +21,22 @@ window.OBYRA_PRECIOS = {
       id: 'pedidos',
       etiqueta: 'OBYRA Pedidos',
       nombre: 'Tienda online y panel de pedidos',
-      modalidad: 'Comisión sobre ventas',
-      /* Escalones del modelo vigente (revisados y cerrados el 22/10/2026).
-         El porcentaje del tramo se aplica a TODO lo vendido, no por tramos
-         acumulados: asi la factura coincide con la tabla y se explica en una
-         frase.
-
-         Tienen que decir lo MISMO que la tabla `escalones_comision` de la
-         base, que es la que cobra: esta pagina es lo que el comercio lee
-         antes de firmar, y el contrato ({{tabla_comision}}) se escribe solo
-         desde esa tabla. */
-      monto: '3,90%',
-      periodo: 'de lo que vendas por mes',
-      detalle: 'Baja a 3,50%, 3%, 2,80% y 1% a medida que vendés más. Sin abono mensual fijo.',
+      modalidad: 'Precio fijo por mes, sin comisión por venta',
+      /* 19/11/2026, Brenda: plan fijo para los comercios NUEVOS. Los que ya
+         estan en comision siguen cobrando como siempre (eso lo decide la
+         base, no esta pagina). Los mismos numeros van en la seccion de
+         precios de la portada (index.html). */
+      monto: '$100.000',
+      periodo: 'por mes',
+      detalle: 'Los primeros 30 días incluidos, desde que se publica tu tienda. Todo incluido, sin comisión por venta.',
       destacado: true,
       filas: [
-        ['Hasta $2.000.000 por mes', '3,90%'],
-        ['De $2 a $5 millones', '3,50%'],
-        ['De $5 a $10 millones', '3,00%'],
-        ['De $10 a $100 millones', '2,80%'],
-        ['Más de $100 millones', '1%'],
-        ['Puesta en marcha', '$50.000 por única vez'],
-        ['Si te la armamos nosotros', 'Se cotiza aparte según tu carta'],
+        ['Puesta en marcha', '$150.000 por única vez'],
+        ['La puesta en marcha incluye', 'Te la dejamos armada con tu logo, productos, zonas y Mercado Pago'],
+        ['Mensual', '$100.000, los primeros 30 días incluidos'],
+        ['Sucursal extra', '$40.000 por mes cada una'],
+        ['Mínimo', '3 meses'],
+        ['Ajuste', 'Por IPC cada 3 meses'],
         ['Usuarios incluidos', 'Sin límite dentro del local'],
         ['Actualizaciones', 'Incluidas'],
         ['Soporte', 'Incluido por WhatsApp']
@@ -50,6 +44,13 @@ window.OBYRA_PRECIOS = {
       cta: { texto: 'Creá tu tienda', href: 'https://pedidos.obyra.com.ar/crear-tienda' }
     },
 
+  ],
+
+  /* Para comparar (Brenda, 19/11/2026). Se dibuja debajo de las tarjetas. */
+  comparacion: [
+    ['Página a medida', 'desde $1.000.000'],
+    ['Sistema a medida', 'desde $3.000.000'],
+    ['Apps de delivery', 'entre 20% y 30% de cada venta']
   ]
 };
 
@@ -87,6 +88,17 @@ window.OBYRA_PRECIOS = {
           '<a class="btn btn--primario btn--chico" href="' + texto(plan.cta.href) + '">' + texto(plan.cta.texto) + '</a>' +
         '</article>';
     }).join('');
+
+    var comp = window.OBYRA_PRECIOS.comparacion;
+    if (comp && comp.length) {
+      grilla.insertAdjacentHTML('afterend',
+        '<section class="plan comparar" aria-labelledby="comparar-titulo">' +
+          '<h3 id="comparar-titulo">Para comparar</h3>' +
+          '<dl class="plan__lista">' + comp.map(function (f) {
+            return '<li><dt>' + texto(f[0]) + ':</dt> <dd>' + texto(f[1]) + '</dd></li>';
+          }).join('') + '</dl>' +
+        '</section>');
+    }
 
     var nota = document.getElementById('precios-nota');
     if (nota) {
