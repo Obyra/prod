@@ -34,9 +34,7 @@ window.OBYRA_PRECIOS = {
         ['Puesta en marcha', '$150.000 por única vez'],
         ['La puesta en marcha incluye', 'Te la dejamos armada con tu logo, productos, zonas y Mercado Pago'],
         ['Mensual', '$100.000, los primeros 30 días incluidos'],
-        ['Sucursal extra', '$40.000 por mes cada una'],
-        ['Mínimo', '3 meses'],
-        ['Ajuste', 'Por IPC cada 3 meses'],
+        ['Ajustes', 'Se acuerdan por escrito con cada comercio'],
         ['Usuarios incluidos', 'Sin límite dentro del local'],
         ['Actualizaciones', 'Incluidas'],
         ['Soporte', 'Incluido por WhatsApp']
