@@ -37,7 +37,7 @@ window.OBYRA_PRECIOS = {
         ['Ajustes', 'Se acuerdan por escrito con cada comercio'],
         ['Usuarios incluidos', 'Sin límite dentro del local'],
         ['Actualizaciones', 'Incluidas'],
-        ['Soporte', 'Incluido por WhatsApp']
+        ['Soporte', 'Por WhatsApp de lunes a viernes, de 9 a 18 hs']
       ],
       cta: { texto: 'Creá tu tienda', href: 'https://pedidos.obyra.com.ar/crear-tienda' }
     },
