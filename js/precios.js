@@ -28,12 +28,12 @@ window.OBYRA_PRECIOS = {
          precios de la portada (index.html). */
       monto: '$100.000',
       periodo: 'por mes',
-      detalle: 'Los primeros 30 días incluidos, desde que se publica tu tienda. Todo incluido, sin comisión por venta.',
+      detalle: 'Los primeros 30 días sin cuota mensual vienen incluidos con la puesta en marcha, desde que se publica tu tienda. Todo incluido, sin comisión por venta.',
       destacado: true,
       filas: [
         ['Puesta en marcha', '$150.000 por única vez'],
         ['La puesta en marcha incluye', 'Te la dejamos armada con tu logo, productos, zonas y Mercado Pago'],
-        ['Mensual', '$100.000, los primeros 30 días incluidos'],
+        ['Mensual', '$100.000; los primeros 30 días sin cuota, incluidos con la puesta'],
         ['Ajustes', 'Se acuerdan por escrito con cada comercio'],
         ['Usuarios incluidos', 'Sin límite dentro del local'],
         ['Actualizaciones', 'Incluidas'],
