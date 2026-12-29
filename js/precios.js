@@ -9,7 +9,7 @@
 window.OBYRA_PRECIOS = {
 
   /* Fecha que se muestra al pie de la sección de precios. */
-  actualizado: '19/11/2026',
+  actualizado: '28/12/2026',
 
   /* Leyenda impositiva. Brenda es Responsable Monotributo, así que
      NO corresponde "IVA incluido". */
